@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор (Лабораторна №9)</title>
+    <script>
+        function calculateAndSave() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            let operation = document.getElementById("operation").value;
+            let result = 0;
+
+            if (document.getElementById("num1").value === "" || document.getElementById("num2").value === "") {
+                alert("Будь ласка, введіть обидва числа!");
+                return;
+            }
+
+            if (operation === "+") {
+                result = num1 + num2;
+            } else if (operation === "-") {
+                result = num1 - num2;
+            } else if (operation === "*") {
+                result = num1 * num2;
+            } else if (operation === "/") {
+                if (num2 === 0) {
+                    alert("На нуль ділити не можна!");
+                    return;
+                }
+                result = num1 / num2;
+            }
+
+            let fullExpression = num1 + " " + operation + " " + num2 + " = " + result;
+
+            document.getElementById("calcResult").innerHTML = fullExpression;
+
+            localStorage.setItem("lastCalculation", fullExpression);
+            alert("Результат обчислено та збережено в localStorage!");
+        }
+
+        function getLastResult() {
+            let saved = localStorage.getItem("lastCalculation");
+            if (saved) {
+                document.getElementById("calcResult").innerHTML = saved;
+                alert("Останнє збережене обчислення: " + saved);
+            } else {
+                alert("Збережених обчислень не знайдено у localStorage!");
+            }
+        }
+
+    
+        function removeLastResult() {
+            localStorage.removeItem("lastCalculation");
+            document.getElementById("calcResult").innerHTML = "Немає даних";
+            alert("Останній результат видалено з localStorage!");
+        }
+
+        function clearAllHistory() {
+            localStorage.clear();
+            document.getElementById("calcResult").innerHTML = "Історію очищено";
+            alert("Всі дані з localStorage видалено!");
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Калькулятор</h1>
+
+    <!-- Поля введення чисел (type="number") -->
+    <label for="num1">Перше число:</label>
+    <input type="number" id="num1" name="num1" placeholder="Введіть число 1">
+    <br><br>
+
+    <!-- Вибір дії -->
+    <label for="operation">Операція:</label>
+    <select id="operation" name="operation">
+        <option value="+">Додавання (+)</option>
+        <option value="-">Віднімання (-)</option>
+        <option value="*">Множення (*)</option>
+        <option value="/">Ділення (/)</option>
+    </select>
+    <br><br>
+
+    <label for="num2">Друге число:</label>
+    <input type="number" id="num2" name="num2" placeholder="Введіть число 2">
+    <br><br>
+
+    <!-- Поле для виведення результату -->
+    <p><strong>Результат:</strong> <span id="calcResult">Очікування введення...</span></p>
+
+    <!-- Перейменовані кнопки з обробкою події onclick -->
+    <button onclick="calculateAndSave()">Обчислити та зберегти</button>
+    <button onclick="getLastResult()">Показати останній результат</button>
+    <button onclick="removeLastResult()">Видалити результат</button>
+    <button onclick="clearAllHistory()">Очистити історію</button>
+
+</body>
+</html>
